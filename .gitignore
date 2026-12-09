@@ -1,0 +1,33 @@
+# Dependencies
+/backend/vendor/
+/frontend/node_modules/
+
+# Environment & Local Secrets
+/backend/.env
+/frontend/.env
+.env
+.env.local
+
+# Build & Cache
+/frontend/dist/
+/frontend/.vite/
+/backend/bootstrap/cache/*.php
+/backend/storage/logs/*.log
+/backend/storage/framework/cache/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+
+# Local SQLite & Uploaded Demo Media
+/backend/database/database.sqlite
+/backend/public/storage
+/backend/storage/app/public/products/*
+!/backend/storage/app/public/products/.gitkeep
+
+# Testing Artifacts
+/frontend/test-results/
+/frontend/playwright-report/
+/backend/.phpunit.result.cache
+
+# OS & Editor
+.DS_Store
+Thumbs.db
