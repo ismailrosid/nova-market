@@ -66,7 +66,21 @@ class DatabaseSeeder extends Seeder
             'is_default' => false,
         ]);
 
-        $extraCustomers = User::factory()->count(4)->create(['role' => 'customer']);
+        $extraCustomersData = [
+            ['name' => 'Nadia Kusuma', 'email' => 'nadia.kusuma@example.com', 'phone' => '+62 813-2201-4401'],
+            ['name' => 'Raka Wijaya', 'email' => 'raka.wijaya@example.com', 'phone' => '+62 815-8820-1190'],
+            ['name' => 'Siti Rahma', 'email' => 'siti.rahma@example.com', 'phone' => '+62 817-9910-3321'],
+            ['name' => 'Dimas Saputra', 'email' => 'dimas.saputra@example.com', 'phone' => '+62 819-4402-7780'],
+        ];
+
+        $extraCustomers = collect($extraCustomersData)->map(fn ($data) => User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'],
+            'role' => 'customer',
+            'password' => Hash::make('password'),
+            'email_verified_at' => now(),
+        ]));
         $reviewers = collect([$customer])->merge($extraCustomers);
 
         $categoriesData = [
